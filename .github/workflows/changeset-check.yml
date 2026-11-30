@@ -22,14 +22,15 @@ jobs:
       !startsWith(github.event.pull_request.title, 'Version Packages')
     steps:
       - name: Check out code
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
+          persist-credentials: false
           fetch-depth: 0
 
       # Root package is the whole repo for changesets. Require a changeset when the npm publish
       # surface changes: app code, mobile glue, crypto core/WASM, or native FFI (Go + iOS + Android).
       # Go-only paths (bindings/go, examples/go) and docs/CI-only edits stay out of the `npm` filter.
-      - uses: dorny/paths-filter@v3
+      - uses: dorny/paths-filter@0e4a8c6effa4802afeda77dc8d303f8176d7dfad # v3
         id: npm_release
         with:
           filters: |
@@ -49,7 +50,7 @@ jobs:
 
       - name: Setup tools
         if: steps.npm_release.outputs.npm == 'true'
-        uses: jdx/mise-action@v4
+        uses: jdx/mise-action@c2a87611a18de5b3828c5652fe268e992400cb5c # v4
 
       - name: Install dependencies
         if: steps.npm_release.outputs.npm == 'true'
