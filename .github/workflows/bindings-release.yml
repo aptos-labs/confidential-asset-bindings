@@ -32,7 +32,7 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build-ffi-matrix:
@@ -140,6 +140,8 @@ jobs:
   aggregate-and-release:
     name: Aggregate checksums + attach FFI to Release
     needs: build-ffi-matrix
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     steps:
       - name: Check out (notes / attribution)
@@ -147,18 +149,22 @@ jobs:
 
       - name: Resolve release tag and version
         id: rel
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+          INPUT_DRAFT: ${{ inputs.draft }}
         run: |
           set -euo pipefail
-          VER="${{ inputs.version }}"
+          VER="${INPUT_VERSION}"
           echo "tag=v${VER}" >> "$GITHUB_OUTPUT"
           echo "ver=${VER}" >> "$GITHUB_OUTPUT"
-          echo "draft=${{ inputs.draft }}" >> "$GITHUB_OUTPUT"
+          echo "draft=${INPUT_DRAFT}" >> "$GITHUB_OUTPUT"
 
       - name: Verify root package.json matches release version
         shell: bash
+        env:
+          TAG_VER: ${{ steps.rel.outputs.ver }}
         run: |
           set -euo pipefail
-          TAG_VER="${{ steps.rel.outputs.ver }}"
           PKG_VER="$(node -p "require('./package.json').version")"
           if [[ "$PKG_VER" != "$TAG_VER" ]]; then
             echo "error: git tag version '$TAG_VER' does not match root package.json version '$PKG_VER'" >&2
