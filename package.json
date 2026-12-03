@@ -82,7 +82,7 @@
     "react-native": "^0.88.1",
     "tsdown": "^0.21.7",
     "typescript": "^5.8.3",
-    "wasm-pack": "^0.15.0"
+    "wasm-pack": "file:third_party/wasm-pack-0.15.0"
   },
   "peerDependencies": {
     "expo": "*",
@@ -90,7 +90,9 @@
     "react-native": "*"
   },
   "overrides": {
+    "cross-spawn": ">=7.1.2",
     "glob": ">=14.0.2",
-    "minimatch": ">=11.0.1"
+    "minimatch": ">=11.0.1",
+    "tar": ">=8.1.2"
   }
 }
