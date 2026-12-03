@@ -82,7 +82,7 @@
     "react-native": "^0.88.1",
     "tsdown": "^0.21.7",
     "typescript": "^5.8.3",
-    "wasm-pack": "^0.15.0"
+    "wasm-pack": "file:third_party/wasm-pack-0.15.0"
   },
   "peerDependencies": {
     "expo": "*",
