@@ -1,5 +1,12 @@
 # @aptos-labs/confidential-asset-bindings
 
+## 1.1.3
+
+### Patch Changes
+
+- 7239ebe: Pin npm overrides for `tar` (>=8.1.2) and `cross-spawn` (>=7.1.2) to clear remaining audit advisories in dev dependencies. Vendor wasm-pack 0.15.0 with a tar v8-compatible installer until upstream ships the same fix.
+- 289062d: Update dependencies to resolve known security vulnerabilities (CVEs).
+
 ## 1.1.2
 
 ### Patch Changes
